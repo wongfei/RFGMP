@@ -29,6 +29,7 @@ namespace RFGMP
         public bool Alive;
         public bool UpdatePending;
         public bool UserNotified;
+        public bool InProgress;
 
         public Lobby(ulong rawID)
         {
@@ -41,10 +42,12 @@ namespace RFGMP
             string hostplayernameData = SteamMatchmaking.GetLobbyData(LobbyID, "hostplayername");
             string levelnameData = SteamMatchmaking.GetLobbyData(LobbyID, "levelname");
             string gamemodeData = SteamMatchmaking.GetLobbyData(LobbyID, "gamemode");
-
+            string inprogressData = SteamMatchmaking.GetLobbyData(LobbyID, "inprogress");
+            
             HostName = string.IsNullOrEmpty(hostplayernameData) ? "" : hostplayernameData;
             LevelName = ParseLevelName(levelnameData);
             GameMode = ParseGameMode(gamemodeData);
+            InProgress = !inprogressData.Equals("0");
 
             NumPlayers = SteamMatchmaking.GetNumLobbyMembers(LobbyID);
             MaxPlayers = Math.Max(MaxPlayers, NumPlayers);
@@ -53,14 +56,16 @@ namespace RFGMP
             Alive = true;
             UpdatePending = false;
 
-            /*int dataCount = SteamMatchmaking.GetLobbyDataCount(lobbyID);
+#if false
+            int dataCount = SteamMatchmaking.GetLobbyDataCount(LobbyID);
             for (int i = 0; i < dataCount; i++)
             {
                 string Key;
                 string Value;
-                SteamMatchmaking.GetLobbyDataByIndex(lobbyID, i, out Key, 255, out Value, 255);
-                Debug.WriteLine("Data#" + i + ": " + Key + " -> " + Value);
-            }*/
+                SteamMatchmaking.GetLobbyDataByIndex(LobbyID, i, out Key, 255, out Value, 255);
+                System.Diagnostics.Debug.WriteLine("Data#" + i + ": " + Key + " -> " + Value);
+            }
+#endif
         }
 
         public void MarkDead()
@@ -80,7 +85,8 @@ namespace RFGMP
 
         public override string ToString()
         {
-            return HostName + " ; " + LevelName + " ; " + GameMode.ToString();
+            //return HostName + " ; " + LevelName + " ; " + GameMode.ToString();
+            return $"host={HostName} ; level={LevelName} ; mode={GameMode} ; inprogress={InProgress}";
         }
 
         public static EGameMode ParseGameMode(string value)

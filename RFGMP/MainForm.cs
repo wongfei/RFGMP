@@ -55,6 +55,8 @@ namespace RFGMP
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
+            Debug.WriteLine($"FormClosing {e.CloseReason}");
+
             // hide to tray on X button
             if (e.CloseReason == CloseReason.UserClosing && !appShutdownFlag)
             {
@@ -312,7 +314,7 @@ namespace RFGMP
             {
                 if (lobby.Alive) // && ((DateTime.Now - lobby.UpdateTime).TotalSeconds <= options.LobbyUpdateInterval))
                 {
-                    var cols = new string[] { lobby.HostName, lobby.LevelName, lobby.GameMode.ToString(), lobby.NumPlayers.ToString() };
+                    var cols = new string[] { lobby.HostName, lobby.LevelName, lobby.GameMode.ToString(), lobby.NumPlayers.ToString(), lobby.InProgress.ToString() };
                     var item = new ListViewItem(cols);
                     lobbiesView.Items.Add(item);
 
@@ -361,29 +363,34 @@ namespace RFGMP
         {
             if (options.NotifyEnabled && ((DateTime.Now - lastNotifTime).TotalSeconds > options.NotifyInterval))
             {
-                int numActivePlayers = 0;
+                Lobby newLobby = null;
 
                 foreach (var lobby in lobbies.Values)
                 {
-                    if (lobby.Alive && !lobby.UserNotified && (DateTime.Now - lobby.CreateTime).TotalSeconds >= options.NotifyMinLobbyDuration)
+                    if (lobby.Alive 
+                        && !lobby.UserNotified 
+                        && lobby.NumPlayers >= options.NotifyMinPlayers 
+                        && (DateTime.Now - lobby.CreateTime).TotalSeconds >= options.NotifyMinLobbyDuration)
                     {
                         lobby.UserNotified = true;
-                        numActivePlayers += lobby.NumPlayers;
+                        newLobby = lobby;
                     }
                 }
 
-                if (numActivePlayers >= options.NotifyMinPlayers)
+                if (newLobby != null)
                 {
                     Debug.WriteLine("NotifyOnActivity");
                     lastNotifTime = DateTime.Now;
                     stats.NumNotifications++;
 
-                    //if (!!IsGameRunning())
+                    //if (!IsGameRunning())
                     {
+                        string progress = newLobby.InProgress ? "Game" : "Lobby";
+
                         trayIcon.Icon = RFGMP.Resources.hammer_on;
                         trayIcon.BalloonTipIcon = ToolTipIcon.None;
                         trayIcon.BalloonTipTitle = "";
-                        trayIcon.BalloonTipText = "RFG alive!";
+                        trayIcon.BalloonTipText = $"{progress} {newLobby.LevelName} #{newLobby.NumPlayers}";
                         trayIcon.ShowBalloonTip(options.NotifyBalloonTimeout * 1000);
                     }
                 }
@@ -487,7 +494,8 @@ namespace RFGMP
                 SetConfigVar(property.Name, value);
             }
 
-            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            var config = ConfigurationManager.OpenExeConfiguration(Assembly.GetEntryAssembly().Location);
+            //var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.PerUserRoaming);
             var settings = config.AppSettings.Settings;
 
             foreach (string key in ConfigurationManager.AppSettings)
@@ -506,6 +514,11 @@ namespace RFGMP
 
             config.Save(ConfigurationSaveMode.Modified);
             ConfigurationManager.RefreshSection(config.AppSettings.SectionInformation.Name);
+        }
+
+        private void saveConfigBtn_Click(object sender, EventArgs e)
+        {
+            SaveConfig();
         }
 
         private void SetConfigVar(string key, object value)

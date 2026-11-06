@@ -29,7 +29,7 @@ namespace RFGMP
 
         [Category("Notify")]
         [Range(1, 3600)]
-        public int NotifyInterval { get; set; } = 5 * 60; // sec
+        public int NotifyInterval { get; set; } = 1; // sec
 
         [Category("Notify")]
         [Range(1, 3600)]
@@ -53,7 +53,7 @@ namespace RFGMP
 
         [Category("Advanced")]
         [Range(100, 1000)]
-        public int SteamTickMs { get; set; } = 200; // millisec
+        public int SteamTickMs { get; set; } = 500; // millisec
 
         [Category("Advanced")]
         [Range(100, 10000)]

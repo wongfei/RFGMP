@@ -668,10 +668,18 @@
   <metadata name="toolStrip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>387, 17</value>
   </metadata>
+  <data name="saveConfigBtn.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAABNSURBVDhPY6AKUG1+/584/K4DqgUVYFeMC2MxBLtCfBjN
+        EOyKCGEkQ7ArIIyh2oedAYuefMGLkdVCtY8aAALIgtg0IWNktVDtlAAGBgD0MBQj8F5jdAAAAABJRU5E
+        rkJggg==
+</value>
+  </data>
   <data name="lobbyRequestBtn.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAG2SURBVDhPjZLNK4RRFMZfCyVFNsJW5C+wkMlS9kok9rJQ
+        YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAG2SURBVDhPjZLNK4RRFMZfCyVFNsJW5C+wkMlS9kok9rJQ
         lvgbrCwYZpiSUBZIsfZRs5PGZiZmaN6mNMznOzNZzHV/x71jaoacOnXec57nOR/3dUqlkvrLM5lMl2Ms
         n893m/DHADmTO009lc7WBKrVamcul3stFouHOu4QMvZfAY3b3ryMqI2LByYL10QQALh+ev+rQLlcHk+k
         PlTHbEjyiOhJDkRABxNP7rtqn9mT4nLwrkFAN/Exvq21Te+qx8Qbk4w4nucFlgK3UvCtninP+1mpfgXd
@@ -685,7 +693,7 @@
   <data name="runGameBtn.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOHSURBVDhPRY/rU9RlHMV/fwKWJFq7K0hriix3iGWGqySw
+        YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAOHSURBVDhPRY/rU9RlHMV/fwKWJFq7K0hriix3iGWGqySw
         sNxc7rfgDWYUpUYzMo0ODJchFXEhKSlIxZkcx4Jh1BoMZEGGDEkgKK67EuwQcYmQ6/4+PS+a6cWZ850z
         cz7neaSdRhfkEnvkol1w4RX4QgmdYdATBV3h8DAUHschmyKxmSKgW6g9GFuLO7abGqQdowKq7LFVinKD
         uB+EQK9BlBLAFC3uZHEbkLv1yCKTexOFRwvgW8jtQQLwwS7k0t3YLjvA52L9gVjtiBNLSQLwv2TTceQu
